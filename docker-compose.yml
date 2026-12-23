@@ -1,0 +1,37 @@
+# Local infrastructure. Start the database only:  docker compose up -d db redis
+# Or everything, including the API:               docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: aarogya
+      POSTGRES_PASSWORD: aarogya   # local development only
+      POSTGRES_DB: aarogya
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aarogya"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: ./backend
+    environment:
+      AC_ENVIRONMENT: development
+      AC_DATABASE_URL: postgresql+psycopg://aarogya:aarogya@db:5432/aarogya
+      AC_JWT_SECRET: ${AC_JWT_SECRET:-dev-only-insecure-secret-change-me}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

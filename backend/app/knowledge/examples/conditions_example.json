@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "measles",
+    "icd10": "B05",
+    "body_system": "Infections",
+    "specialty": "pediatrics",
+    "urgency": "urgent",
+    "prevalence": "uncommon",
+    "contagious": true,
+    "india_priority": true,
+    "content": {
+      "en": {
+        "name": "Measles",
+        "alternative_names": ["Rubeola", "Khasra"],
+        "description": "A highly contagious viral infection that causes fever and a rash, and can lead to serious complications in young children. It is preventable with two doses of vaccine.",
+        "symptoms": ["High fever", "Cough, runny nose and red eyes", "A rash that starts on the face and spreads down the body", "Small white spots inside the mouth"],
+        "causes": ["The measles virus, spread through the air by coughs and sneezes"],
+        "risk_factors": ["Not being vaccinated", "Children under 5 and malnourished children", "Vitamin A deficiency"],
+        "diagnosis": ["Based on symptoms; confirmed with a blood test (IgM) or throat swab"],
+        "treatment": ["Rest, fluids and paracetamol for fever", "Vitamin A doses for children, as a doctor advises", "Hospital care for complications"],
+        "prevention": ["Two doses of measles-rubella (MR) vaccine under India's Universal Immunisation Programme"],
+        "emergency_signs": ["Difficulty breathing", "Drowsiness, confusion or a seizure", "Signs of dehydration"],
+        "when_to_see_doctor": ["Fever with a rash, especially in a child who is not fully vaccinated"]
+      }
+    },
+    "symptoms": [
+      {"code": "fever", "weight": 0.98, "key": true},
+      {"code": "high_fever", "weight": 0.7},
+      {"code": "rash", "weight": 0.95, "key": true},
+      {"code": "cough", "weight": 0.8},
+      {"code": "runny_nose", "weight": 0.7},
+      {"code": "red_eyes", "weight": 0.7},
+      {"code": "breathlessness", "weight": 0.05, "warning": true}
+    ],
+    "references": [
+      {"title": "Measles fact sheet", "publisher": "World Health Organization", "url": "https://www.who.int/news-room/fact-sheets/detail/measles"}
+    ]
+  }
+]
