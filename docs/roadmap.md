@@ -6,8 +6,8 @@ Based on the 20-week plan in Product Blueprint v1.0. Status as of 22 December 20
 
 | # | Milestone | Status |
 | --- | --- | --- |
-| 1 | Finalize product name and brand identity | Working name in use; trademark, domain and company-name checks still to do |
-| 2 | Create GitHub monorepo | Folder structure done; repository not yet created |
+| 1 | Finalize product name and brand identity | Name chosen: AYUVIA (22 December 2026); trademark, domain and company-name checks still to do |
+| 2 | Create GitHub monorepo | Local git repository with the full monorepo; not yet on GitHub |
 | 3 | Set up FastAPI backend | Done |
 | 4 | Set up PostgreSQL and Alembic | Done (local PostgreSQL 17; docker-compose for machines with Docker) |
 | 5 | Implement authentication and user roles | Done |
@@ -16,7 +16,7 @@ Based on the 20-week plan in Product Blueprint v1.0. Status as of 22 December 20
 | 8 | Build responsive website homepage | Done |
 | 9 | Build doctor and hospital search | Done |
 | 10 | Build appointment workflow | Done (request → confirm, cancel, reschedule) |
-| 11 | Create Android application | Not started (weeks 12–14) |
+| 11 | Create Android application | Patient app done in Expo (runs in Expo Go); store build, icon and real-device testing still to do |
 | 12 | Build admin dashboard | Done |
 | 13 | Add English/Hindi translations | Done for the interface and 2 articles; needs professional translation review |
 | 14 | Add medical content management | Review workflow done; authoring screens still to build |
@@ -38,5 +38,5 @@ Based on the 20-week plan in Product Blueprint v1.0. Status as of 22 December 20
 
 - AI health assistant (RAG over reviewed articles with pgvector, citations, English and Hindi, emergency escalation, no diagnosis or prescribing), with a physician-reviewed evaluation set.
 - Patient health dashboard: uploaded reports, medications, allergies, timeline (patient-controlled).
-- React Native Android app.
+- Android app: push notifications, offline reading, Play Store release.
 - ABDM sandbox integration.

@@ -21,3 +21,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Expo / React Native
+.expo/
+dist-android/
+dist-web/
+expo-env.d.ts

@@ -7,7 +7,7 @@ A **modular monolith**: one FastAPI process, one PostgreSQL database, with each 
 ```
  Next.js website ──┐                      ┌── PostgreSQL (core data, pgvector later)
                    ├── HTTPS /api/v1 ── FastAPI ──┼── Redis (cache, rate limits: planned)
- Android (planned) ┘                      └── Blob storage (health records: planned)
+ Android (Expo)    ┘                      └── Blob storage (health records: planned)
 ```
 
 ## Backend modules (`backend/app/modules/`)

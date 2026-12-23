@@ -1,4 +1,4 @@
-// Thin client for the Aarogya Connect API. Every page uses this, so errors look the same everywhere.
+// Thin client for the AYUVIA API. Every page uses this, so errors look the same everywhere.
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
 

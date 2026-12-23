@@ -3,29 +3,9 @@
 import { AlertTriangle, BadgeCheck, ExternalLink, Phone } from "lucide-react";
 import { fmtDate } from "@/lib/format";
 import { type MsgKey, useI18n } from "@/lib/i18n";
-import type { KbReference, Lang } from "@/lib/types";
+import type { KbReference } from "@/lib/types";
 
-/** Body-system names are stored in English; these are the Hindi labels shown in the library. */
-const BODY_SYSTEM_HI: Record<string, string> = {
-  Blood: "रक्त",
-  "Bones & muscles": "हड्डियाँ और मांसपेशियाँ",
-  "Brain & nerves": "मस्तिष्क और नसें",
-  Digestive: "पाचन तंत्र",
-  Eyes: "आँखें",
-  "Heart & blood vessels": "हृदय और रक्त वाहिकाएँ",
-  "Hormones & metabolism": "हार्मोन और चयापचय",
-  Infections: "संक्रमण",
-  "Injuries & bites": "चोट और काटना",
-  "Kidney & urinary": "गुर्दे और मूत्र",
-  "Mental health": "मानसिक स्वास्थ्य",
-  Respiratory: "श्वसन तंत्र",
-  Skin: "त्वचा",
-  "Women's health": "महिला स्वास्थ्य",
-};
-
-export function bodySystemName(name: string, lang: Lang): string {
-  return lang === "hi" ? (BODY_SYSTEM_HI[name] ?? name) : name;
-}
+export { bodySystemName } from "@/lib/messages";
 
 /** A titled bullet list for one knowledge-base field ("kb.<field>" label). */
 export function KbSection({ field, items, tone = "plain" }: { field: string; items: string[]; tone?: "plain" | "danger" | "note" }) {

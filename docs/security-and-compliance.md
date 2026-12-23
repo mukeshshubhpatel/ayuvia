@@ -29,7 +29,7 @@
 
 ## Regulatory workstream (India)
 
-| Area | What it means for Aarogya Connect |
+| Area | What it means for AYUVIA |
 | --- | --- |
 | Digital Personal Data Protection Act, 2023 and DPDP Rules | Notice and consent in plain language (English and Hindi), purpose limitation, a grievance officer, data-principal rights (access, correction, erasure), breach notification to the Board and to affected users, retention limits. Health data needs extra care. |
 | ABDM (Ayushman Bharat Digital Mission) | Later integration: ABHA creation/linking, Health Facility Registry and Healthcare Professionals Registry for verification, the consent manager for record sharing, and FHIR R4 profiles defined by NHA. Needs sandbox certification. |
@@ -49,3 +49,11 @@ The 6 seeded articles follow the cited WHO and Government of India sources, but 
 - Symptom-checker requests are not stored. If they are stored later (for example for quality review), treat them as health data: get consent, minimise the data, and set a retention limit.
 - The public knowledge endpoints need rate limiting before launch.
 - Content licensing rules are in [medical-knowledge-base.md](medical-knowledge-base.md).
+
+## Android app
+
+- **Token storage**: the sign-in token is kept in the Android Keystore through `expo-secure-store`, read once at start-up, and deleted on sign-out or when the API answers 401.
+- **Transport**: development uses plain HTTP on the local network (`start-mobile.bat`, which runs the API with `run_dev.bat lan`). Use that only on a trusted network. Store builds must point `EXPO_PUBLIC_API_URL` at an HTTPS address; Android blocks plain HTTP in release builds by default, and that default should stay.
+- **Booking retries**: the app sends the same `Idempotency-Key` header as the website, so a retry on a weak connection cannot book twice. Requests time out after 20 seconds.
+- **Account deletion**: available inside the app (Profile), as Google Play requires.
+- **Play Store**: the data safety form must list phone number, name, email, appointment details and symptom-checker text (processed, not stored).

@@ -1,4 +1,4 @@
-"""Aarogya Connect API entry point."""
+"""AYUVIA API entry point."""
 import logging
 
 from fastapi import FastAPI, Request
@@ -22,7 +22,7 @@ from app.modules.specialties.router import router as specialties_router
 from app.modules.symptom_checker.router import router as symptom_checker_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-log = logging.getLogger("aarogya")
+log = logging.getLogger("ayuvia")
 
 settings = get_settings()
 settings.validate_for_runtime()
@@ -79,7 +79,7 @@ def health() -> dict:
 @app.get(f"{API}/meta", tags=["meta"])
 def meta() -> dict:
     return {
-        "name": "Aarogya Connect",
+        "name": "AYUVIA",
         "environment": settings.environment,
         "demo_data": settings.environment != "production",
         "languages": ["en", "hi"],

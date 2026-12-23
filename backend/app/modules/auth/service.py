@@ -11,7 +11,7 @@ from app.core.security import create_access_token, generate_otp, hash_otp, otp_m
 from app.models.identity import OtpCode, User
 from app.modules.auth.schemas import OtpSent, TokenResponse, UserOut
 
-log = logging.getLogger("aarogya.auth")
+log = logging.getLogger("ayuvia.auth")
 
 
 def user_out(user: User) -> UserOut:

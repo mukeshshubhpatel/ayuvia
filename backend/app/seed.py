@@ -145,11 +145,11 @@ def seed(db: Session) -> None:
     db.flush()
 
     admin = _user(db, "Platform Admin (demo)", "+919000000001", DEMO_PASSWORDS["admin"],
-                  [Role.platform_admin, Role.patient], "admin@demo.aarogya.local")
+                  [Role.platform_admin, Role.patient], "admin@demo.ayuvia.local")
     reviewer = _user(db, "Demo Medical Reviewer (placeholder)", "+919000000003", DEMO_PASSWORDS["reviewer"],
-                     [Role.content_reviewer], "reviewer@demo.aarogya.local")
+                     [Role.content_reviewer], "reviewer@demo.ayuvia.local")
     _user(db, "Asha Patel (demo patient)", "+919000000002", DEMO_PASSWORDS["patient"], [Role.patient],
-          "patient@demo.aarogya.local")
+          "patient@demo.ayuvia.local")
 
     hospitals = {}
     for h in HOSPITALS:
@@ -162,7 +162,7 @@ def seed(db: Session) -> None:
     db.flush()
 
     hadmin = _user(db, "Hospital Admin (demo, Mumbai)", "+919000000004", DEMO_PASSWORDS["hospital_admin"],
-                   [Role.hospital_admin], "hospital.admin@demo.aarogya.local")
+                   [Role.hospital_admin], "hospital.admin@demo.ayuvia.local")
     db.add(HospitalAdmin(hospital_id=hospitals["mumbai"].id, user_id=hadmin.id))
 
     for n, (name, qual, years, spec_slugs, langs, hkey, online, fee) in enumerate(DOCTORS, start=1):
@@ -171,7 +171,7 @@ def seed(db: Session) -> None:
         doc = Doctor(
             user_id=u.id, registration_number=f"DEMO-{hosp.state[:2].upper()}-{n:05d}",
             registration_council=COUNCILS[hosp.state], qualification=qual, experience_years=years,
-            bio=f"{name.split()[1]} is a demo profile used to develop and test Aarogya Connect.",
+            bio=f"{name.split()[1]} is a demo profile used to develop and test AYUVIA.",
             city=hosp.city, state=hosp.state, offers_in_person=True, offers_online=online, consultation_fee_inr=fee,
             verification_status=VerificationStatus.verified.value, verified_at=utcnow(), verified_by=admin.id,
             verification_evidence="Demo record - no real verification performed",

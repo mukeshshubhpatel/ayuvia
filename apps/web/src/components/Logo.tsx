@@ -8,7 +8,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       </svg>
       <span className="leading-tight">
         <span className={`block text-[17px] font-bold tracking-tight ${light ? "text-white" : "text-navy-800"}`}>
-          Aarogya <span className={light ? "text-brand-200" : "text-brand-600"}>Connect</span>
+          AYU<span className={light ? "text-brand-200" : "text-brand-600"}>VIA</span>
         </span>
       </span>
     </span>

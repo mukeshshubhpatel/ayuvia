@@ -1,8 +1,8 @@
-# Aarogya Connect
+# AYUVIA
 
 ## Summary
 
-Aarogya Connect (working name) is a healthcare platform for India. Patients can find verified doctors and hospitals, request appointments, and read medically reviewed health information in English and Hindi. Doctors and hospitals confirm requests in a provider portal. Platform staff verify credentials and review content in an admin console.
+AYUVIA is a healthcare platform for India. Patients can find verified doctors and hospitals, request appointments, and read medically reviewed health information in English and Hindi. Doctors and hospitals confirm requests in a provider portal. Platform staff verify credentials and review content in an admin console.
 
 This repository holds **Sprint 1 of the product blueprint**: a working FastAPI backend, a Next.js website, a database schema with migrations, and an automated test suite. Every doctor, hospital and registration number in the seed data is invented for development.
 
@@ -25,7 +25,8 @@ This repository holds **Sprint 1 of the product blueprint**: a working FastAPI b
 | Bulk import (always as drafts) and a review console for conditions, medicines and brands | Done, see [docs/medical-knowledge-base.md](docs/medical-knowledge-base.md) |
 | English/Hindi interface | Done |
 | Tamper-evident audit log | Done |
-| AI health assistant, health records, Android app | Planned (Phase 2, see [docs/roadmap.md](docs/roadmap.md)) |
+| Android app (Expo): search, booking, appointments, symptom checker, library, medicines, interactions, profile | Done for patients; runs in Expo Go, see [apps/mobile/README.md](apps/mobile/README.md) |
+| AI health assistant, health records | Planned (Phase 2, see [docs/roadmap.md](docs/roadmap.md)) |
 
 ## Project layout
 
@@ -33,7 +34,8 @@ This repository holds **Sprint 1 of the product blueprint**: a working FastAPI b
 aarogya-connect/
 ├── apps/
 │   ├── web/            Next.js 16 + TypeScript + Tailwind CSS 4 website
-│   └── mobile/         React Native (Expo) app: planned, see apps/mobile/README.md
+│   └── mobile/         React Native (Expo SDK 58) Android app; shares text, types and formatting
+│                       with the website (apps/web/src/lib)
 ├── backend/
 │   ├── app/
 │   │   ├── core/       settings, database, security, auth dependencies, pagination
@@ -55,6 +57,8 @@ aarogya-connect/
 You need Python 3.12+ and Node.js 20+. The database is PostgreSQL 17 on localhost:5432 (user, password and database all `aarogya`), set in `backend/.env`. Without PostgreSQL, set `AC_DATABASE_URL=sqlite:///./aarogya_dev.db` instead.
 
 **Quickest:** double-click `start-dev.bat`. It starts PostgreSQL (`start-db.bat`), then opens two windows (API and website), and applies migrations and demo data on first run. `stop-db.bat` stops the database.
+
+**Android app:** double-click `start-mobile.bat` and scan the QR code with Expo Go on a phone on the same Wi-Fi. Details in [apps/mobile/README.md](apps/mobile/README.md).
 
 **By hand:**
 

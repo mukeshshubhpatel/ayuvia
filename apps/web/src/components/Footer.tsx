@@ -14,7 +14,7 @@ export function Footer() {
           <p className="text-sm">{t("brand.tagline")}</p>
         </div>
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-white">Aarogya Connect</h2>
+          <h2 className="mb-3 text-sm font-semibold text-white">AYUVIA</h2>
           <ul className="space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/doctors">{t("nav.doctors")}</Link></li>
             <li><Link className="hover:text-white" href="/hospitals">{t("nav.hospitals")}</Link></li>
@@ -37,7 +37,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <p className="container-page py-4 text-xs text-slate-400">
-          © Aarogya Connect (working name). {t("common.demo")}
+          © AYUVIA. {t("common.demo")}
         </p>
       </div>
     </footer>

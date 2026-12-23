@@ -45,7 +45,7 @@ export function Alert({
 export function VerifiedBadge() {
   const { t } = useI18n();
   return (
-    <span className="chip bg-emerald-50 text-emerald-700" title="Credentials checked by Aarogya Connect">
+    <span className="chip bg-emerald-50 text-emerald-700" title="Credentials checked by AYUVIA">
       <BadgeCheck className="size-3.5" aria-hidden /> {t("doctor.verified")}
     </span>
   );

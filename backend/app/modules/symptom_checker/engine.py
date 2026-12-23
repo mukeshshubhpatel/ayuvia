@@ -14,7 +14,7 @@ from datetime import date
 from app.models.knowledge import URGENCY_ORDER, Condition, Symptom
 from app.modules.symptom_checker.red_flags import Context, RedFlag, evaluate
 
-ENGINE_VERSION = "aarogya-rules-2026.12"
+ENGINE_VERSION = "ayuvia-rules-2026.12"
 UNLINKED = 0.04          # chance a condition shows a symptom it isn't linked to
 PRIOR = {"very_common": 1.0, "common": 0.5, "uncommon": 0.18, "rare": 0.05}
 SEASON_BOOST = 1.8

@@ -9,7 +9,7 @@ DEV_SECRET = "dev-only-insecure-secret-change-me"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="AC_", extra="ignore")
 
-    app_name: str = "Aarogya Connect API"
+    app_name: str = "AYUVIA API"
     environment: str = "development"  # development | test | staging | production
 
     # SQLite for local development; PostgreSQL in staging/production, e.g.

@@ -15,7 +15,7 @@ const devanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Aarogya Connect – Healthcare, connected", template: "%s · Aarogya Connect" },
+  title: { default: "AYUVIA – Healthcare, connected", template: "%s · AYUVIA" },
   description:
     "Find verified doctors and hospitals across India, request appointments and read medically reviewed health information in English and Hindi.",
 };

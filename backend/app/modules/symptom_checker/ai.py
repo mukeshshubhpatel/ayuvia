@@ -15,7 +15,7 @@ from dataclasses import dataclass
 
 from app.core.config import get_settings
 
-log = logging.getLogger("aarogya.symptom_ai")
+log = logging.getLogger("ayuvia.symptom_ai")
 
 SYSTEM_PROMPT = """You help a symptom checker for patients in India understand what they typed.
 The text may be in English, Hindi, Hinglish, or any other Indian language or script, with spelling mistakes.
