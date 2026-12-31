@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowLeft, Info, Shuffle } from "lucide-react";
+import { ArrowLeft, ExternalLink, Info, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { KbSection, References, ReviewLine, SeverityBadge } from "@/components/kb";
 import { Alert, Spinner } from "@/components/ui";
 import { type MsgKey, useI18n } from "@/lib/i18n";
-import type { DrugDetail } from "@/lib/types";
+import { CODE_SYSTEM_NAMES, type DrugDetail } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 
 const ORDER = ["uses", "how_to_take", "common_side_effects", "contraindications", "precautions",
@@ -113,7 +113,84 @@ export function MedicineView() {
         )}
       </div>
 
+      <SourceFacts d={d} />
       <References refs={d.references} />
     </article>
+  );
+}
+
+/** Facts from outside sources that a reviewer accepted. India first; US items are labelled as US. */
+function SourceFacts({ d }: { d: DrugDetail }) {
+  const { t } = useI18n();
+  if (!d.regulatory.length && !d.more_info.length && !d.identifiers.length) return null;
+  return (
+    <div className="mt-10 space-y-8">
+      {d.regulatory.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-xl font-bold">{t("med.regulatory")}</h2>
+          <ul className="space-y-3">
+            {d.regulatory.map((r, i) => (
+              <li key={i} className="rounded-[var(--radius-card)] border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  {r.jurisdiction === "IN" ? t("med.regIN") : t("med.regUS")} · {r.authority}
+                </p>
+                <p className="mt-1 text-sm text-slate-800">{r.summary}</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 text-xs text-slate-500">
+                  <span>{t("med.checkedOn")} {r.checked_on}</span>
+                  {r.url && (
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-700 hover:underline">
+                      {new URL(r.url).hostname} <ExternalLink className="size-3" aria-hidden />
+                    </a>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.more_info.length > 0 && (
+        <section>
+          <h2 className="mb-1 text-xl font-bold">{t("med.moreInfo")}</h2>
+          <p className="mb-3 text-sm text-slate-600">{t("med.externalNote")}</p>
+          <ul className="space-y-2">
+            {d.more_info.map((m) => (
+              <li key={m.url}>
+                <a href={m.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-brand-700 hover:underline">
+                  {m.title} <ExternalLink className="size-3.5" aria-hidden />
+                </a>
+                <span className="ml-2 text-xs text-slate-500">{m.publisher}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.identifiers.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-xl font-bold">{t("med.identifiers")}</h2>
+          <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
+            {d.identifiers.map((c) => (
+              <div key={`${c.system}-${c.code}`} className="contents">
+                <dt className="text-slate-500">{CODE_SYSTEM_NAMES[c.system] ?? c.system}</dt>
+                <dd className="font-mono">
+                  {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">{c.code}</a> : c.code}
+                  {c.display && <span className="ml-2 font-sans text-slate-500">{c.display}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {d.attributions.length > 0 && (
+        <section className="border-t border-slate-200 pt-4">
+          <h2 className="mb-2 text-sm font-semibold text-slate-700">{t("med.dataSources")}</h2>
+          <ul className="space-y-1 text-xs text-slate-500">
+            {d.attributions.map((a) => <li key={a.source}>{a.text}</li>)}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

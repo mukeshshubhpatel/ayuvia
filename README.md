@@ -23,6 +23,7 @@ This repository holds **Sprint 1 of the product blueprint**: a working FastAPI b
 | Disease and condition library: A–Z, search, body systems; all standard fields; India notes; references; reviewer and review date | Done (40 conditions) |
 | Medicine information: uses, side effects, precautions; Indian brand search; interaction checker | Done (35 medicines, 43 brands, 30 interactions) |
 | Bulk import (always as drafts) and a review console for conditions, medicines and brands | Done, see [docs/medical-knowledge-base.md](docs/medical-knowledge-base.md) |
+| Medication data from free sources (RxNorm, openFDA, DailyMed, MedlinePlus, PubChem; ABDM and CDSCO import), licence-checked, reviewer-gated | Done, see [docs/medication-data-sources.md](docs/medication-data-sources.md) |
 | English/Hindi interface | Done |
 | Tamper-evident audit log | Done |
 | Android app (Expo): search, booking, appointments, symptom checker, library, medicines, interactions, profile | Done for patients; runs in Expo Go, see [apps/mobile/README.md](apps/mobile/README.md) |

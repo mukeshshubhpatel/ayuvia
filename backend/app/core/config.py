@@ -35,6 +35,20 @@ class Settings(BaseSettings):
     symptom_ai_timeout_seconds: float = 20.0
     anthropic_api_key: str | None = None
 
+    # Medication data sources (see app/knowledge/sources/registry.py and docs/medication-data-sources.md).
+    # openFDA works without a key at 1,000 requests/day; a free key raises that to 120,000.
+    openfda_api_key: str | None = None
+    # ABDM Drug Registry: register at sandbox.abdm.gov.in first. Until these are set, the ABDM connector refuses to run.
+    abdm_base_url: str | None = None          # e.g. the sandbox gateway base URL given at onboarding
+    abdm_session_path: str = "/gateway/v0.5/sessions"
+    abdm_drug_search_path: str | None = None  # from the Drug Registry API documentation given at onboarding
+    abdm_client_id: str | None = None
+    abdm_client_secret: str | None = None
+    # Set to true only after AYUVIA holds the licence. Until then ATC codes are stored but not shown publicly,
+    # and SNOMED CT codes are not stored.
+    atc_licensed: bool = False
+    snomed_licensed: bool = False
+
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     @property

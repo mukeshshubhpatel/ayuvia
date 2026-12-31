@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy import or_, select
 
+from app.core.config import get_settings
 from app.core.database import as_utc
 from app.core.deps import DB
 from app.core.pagination import Page, PageParams, page_params, paginate
@@ -19,6 +20,9 @@ from app.models.knowledge import (
     DrugBrand,
     DrugInteraction,
 )
+from app.knowledge.sources.policy import public_code_systems, public_view
+from app.knowledge.sources.registry import SOURCES
+from app.models.medsources import DrugCode, DrugSourceRecord
 
 router = APIRouter(prefix="/medicines", tags=["medicines"])
 Lang = Literal["en", "hi"]
@@ -72,6 +76,34 @@ class InteractionBrief(BaseModel):
     effect: str
 
 
+class Identifier(BaseModel):
+    system: str
+    code: str
+    display: str | None
+    url: str | None
+
+
+class RegulatoryItem(BaseModel):
+    jurisdiction: Literal["IN", "US"]
+    authority: str
+    summary: str
+    url: str | None
+    checked_on: str
+
+
+class InfoLink(BaseModel):
+    title: str
+    url: str
+    publisher: str
+    kind: str
+
+
+class Attribution(BaseModel):
+    source: str
+    text: str
+    url: str
+
+
 class DrugDetail(DrugCard):
     language: str
     fallback_fields: list[str]
@@ -85,6 +117,11 @@ class DrugDetail(DrugCard):
     reviewer_name: str | None
     reviewed_at: datetime | None
     next_review_due: date | None
+    # From outside sources, only what a reviewer accepted and the licence allows (app/knowledge/sources/policy.py).
+    identifiers: list[Identifier] = []
+    regulatory: list[RegulatoryItem] = []
+    more_info: list[InfoLink] = []
+    attributions: list[Attribution] = []
 
 
 class LookupItem(BaseModel):
@@ -260,6 +297,45 @@ def check_interactions(body: CheckRequest, db: DB) -> CheckResult:
                        disclaimer=DISCLAIMER[body.lang])
 
 
+CODE_LINKS = {
+    "rxnorm": "https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm={}",
+    "unii": "https://precision.fda.gov/uniisearch/srs/unii/{}",
+    "pubchem_cid": "https://pubchem.ncbi.nlm.nih.gov/compound/{}",
+}
+
+
+def _from_sources(db, d: Drug, lang: str) -> dict:
+    used: list[str] = []
+    systems = public_code_systems()
+    identifiers = []
+    for c in db.scalars(select(DrugCode).where(DrugCode.drug_id == d.id, DrugCode.status == "verified")
+                        .order_by(DrugCode.system, DrugCode.code)).unique():
+        if c.system in systems:
+            link = CODE_LINKS.get(c.system)
+            identifiers.append(Identifier(system=c.system, code=c.code, display=c.display,
+                                          url=link.format(c.code) if link else None))
+            used.append(c.source_key)
+    regulatory, more_info, seen_urls = [], [], set()
+    rows = db.scalars(select(DrugSourceRecord).where(DrugSourceRecord.drug_id == d.id, DrugSourceRecord.status == "accepted")
+                      .order_by(DrugSourceRecord.jurisdiction, DrugSourceRecord.kind)).unique()
+    for r in rows:
+        view = public_view(r, lang)
+        if view is None:
+            continue
+        where, item = view
+        if where == "regulatory":
+            regulatory.append(RegulatoryItem(**item))
+        elif item["url"] and item["url"] not in seen_urls and not (
+                item["kind"] == "label" and any(m.kind == "label" for m in more_info)):
+            seen_urls.add(item["url"])
+            more_info.append(InfoLink(**item))
+        used.append(r.source_key)
+    regulatory.sort(key=lambda x: x.jurisdiction != "IN")  # India first; US is labelled as US
+    attributions = [Attribution(source=SOURCES[k].name, text=SOURCES[k].attribution or SOURCES[k].publisher,
+                                url=SOURCES[k].homepage) for k in dict.fromkeys(used)]
+    return {"identifiers": identifiers, "regulatory": regulatory, "more_info": more_info, "attributions": attributions}
+
+
 @router.get("/{slug}", response_model=DrugDetail)
 def get_medicine(slug: str, db: DB, lang: Lang = "en") -> DrugDetail:
     d = db.scalar(published().where(Drug.slug == slug))
@@ -280,9 +356,11 @@ def get_medicine(slug: str, db: DB, lang: Lang = "en") -> DrugDetail:
         language=lang if any(t.language == lang for t in d.texts) else "en",
         fallback_fields=fallback,
         sections={f: fields[f] for f in DRUG_TEXT_FIELDS if f != "summary" and fields.get(f)},
-        atc_code=d.atc_code, nlem_listed=d.nlem_listed, forms=d.forms,
+        # ATC codes are WHO copyright: shown only once AYUVIA holds the licence (AC_ATC_LICENSED).
+        atc_code=d.atc_code if get_settings().atc_licensed else None, nlem_listed=d.nlem_listed, forms=d.forms,
         brands=[_brand_out(b) for b in brands], interactions=interactions,
         references=[{"title": r.title, "publisher": r.publisher, "url": r.url} for r in d.references],
         reviewer_name=d.reviewer.full_name if d.reviewer else None,
         reviewed_at=as_utc(d.reviewed_at), next_review_due=d.next_review_due,
+        **_from_sources(db, d, lang),
     )

@@ -10,6 +10,7 @@ from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.modules.admin.knowledge import router as admin_knowledge_router
 from app.modules.admin.router import router as admin_router
+from app.modules.admin.sources import router as admin_sources_router
 from app.modules.appointments.router import router as appointments_router
 from app.modules.auth.router import router as auth_router
 from app.modules.conditions.router import router as conditions_router
@@ -65,7 +66,7 @@ async def unhandled(request: Request, exc: Exception) -> JSONResponse:
 API = "/api/v1"
 for r in (auth_router, patients_router, specialties_router, doctors_router, hospitals_router,
           appointments_router, articles_router, conditions_router, medicines_router, symptom_checker_router,
-          admin_router, admin_knowledge_router):
+          admin_router, admin_knowledge_router, admin_sources_router):
     app.include_router(r, prefix=API)
 
 

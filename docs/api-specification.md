@@ -50,10 +50,14 @@ All endpoints are under `/api/v1`. Authenticated endpoints need `Authorization: 
 | GET | `/medicines` | Public | `lang, q` (generic, Hindi or brand name) |
 | GET | `/medicines/lookup` | Public | Autocomplete over medicines and brands: `q` (2+ characters) |
 | POST | `/medicines/interactions` | Public | `items[{kind: drug\|brand, id}]` (2–10), `lang` → interactions by severity, duplicate ingredients |
-| GET | `/medicines/{slug}` | Public | Full record with brands, interactions and references |
+| GET | `/medicines/{slug}` | Public | Full record with brands, interactions and references; plus `identifiers`, `regulatory` (IN/US labelled), `more_info` links and `attributions` from accepted source records |
 | GET | `/admin/knowledge/summary`, `/queue`, `/review-due` | Admin, reviewer | Counts, drafts with publishing problems, records due for re-review |
 | POST | `/admin/knowledge/conditions/{slug}`, `/medicines/{slug}` | Admin, reviewer | `publish` or `unpublish`; 422 lists the problems if publishing is blocked |
 | GET / POST | `/admin/knowledge/brands`, `/brands/{id}` | Admin, reviewer | Brand verification; `evidence` required |
+| GET | `/admin/knowledge/sources` | Admin, reviewer | Source registry: licence, reuse rule, record count, last fetch |
+| GET / POST | `/admin/knowledge/sources/records`, `/records/{id}` | Admin, reviewer | Source records; `accept` (note required, optional `public_summary`) or `dismiss` |
+| GET / POST | `/admin/knowledge/sources/codes`, `/codes/{id}` | Admin, reviewer | Suggested codes; `verify` or `reject` |
+| POST | `/admin/knowledge/sources/fetch/{slug}` | Admin, reviewer | Fetch the free sources again for one medicine |
 | GET | `/admin/dashboard` | Admin | Counts and audit-chain check |
 | GET | `/admin/doctors`, `/admin/hospitals` | Admin | Verification queues by `status` |
 | POST | `/admin/doctors/{id}/verification` | Admin | Decide. `evidence` required to verify. |

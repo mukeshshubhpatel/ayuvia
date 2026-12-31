@@ -27,3 +27,6 @@ Thumbs.db
 dist-android/
 dist-web/
 expo-env.d.ts
+
+# Third-party data files: licence not cleared for redistribution; stay on this PC
+/documents and data/

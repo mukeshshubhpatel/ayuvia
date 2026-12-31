@@ -232,6 +232,71 @@ export interface DrugDetail extends DrugCard {
   reviewer_name: string | null;
   reviewed_at: string | null;
   next_review_due: string | null;
+  identifiers: { system: string; code: string; display: string | null; url: string | null }[];
+  regulatory: { jurisdiction: "IN" | "US"; authority: string; summary: string; url: string | null; checked_on: string }[];
+  more_info: { title: string; url: string; publisher: string; kind: string }[];
+  attributions: { source: string; text: string; url: string }[];
+}
+
+/** Display names for medicine code systems. */
+export const CODE_SYSTEM_NAMES: Record<string, string> = {
+  rxnorm: "RxNorm",
+  unii: "FDA UNII",
+  pubchem_cid: "PubChem CID",
+  abdm: "ABDM Drug Registry",
+  snomed_ct: "SNOMED CT",
+};
+
+export interface SourceInfo {
+  key: string;
+  name: string;
+  publisher: string;
+  jurisdiction: string;
+  homepage: string;
+  terms_url: string;
+  licence: string;
+  reuse: "show" | "evidence" | "link" | "licence";
+  commercial_use: string;
+  attribution: string | null;
+  rate_limit: string;
+  terms_checked_on: string;
+  notes: string;
+  fetchable: boolean;
+  licence_held: boolean;
+  blocked_reason: string | null;
+  records: number;
+  last_fetched: string | null;
+}
+
+export interface SourceRecord {
+  id: string;
+  drug_slug: string;
+  drug_name: string;
+  source_key: string;
+  source_name: string;
+  kind: string;
+  title: string;
+  url: string | null;
+  jurisdiction: string;
+  data: Record<string, unknown>;
+  status: "new" | "accepted" | "dismissed";
+  fetched_at: string;
+  changed_at: string;
+  review_note: string | null;
+  public_summary: Record<string, string> | null;
+  reviewer_only: boolean;
+}
+
+export interface SourceCode {
+  id: string;
+  drug_slug: string;
+  drug_name: string;
+  system: string;
+  code: string;
+  display: string | null;
+  source_key: string;
+  status: "suggested" | "verified" | "rejected";
+  fetched_at: string;
 }
 
 export interface LookupItem {

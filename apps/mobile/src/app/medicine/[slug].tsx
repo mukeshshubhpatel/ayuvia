@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { Pressable, Text, View } from "react-native";
-import type { DrugDetail } from "@shared/types";
+import { Linking, Pressable, Text, View } from "react-native";
+import { CODE_SYSTEM_NAMES, type DrugDetail } from "@shared/types";
 import { KbSection, References, ReviewLine, SeverityBadge } from "@/components/cards";
 import { Alert, Btn, C, Card, Chip, H1, H2, Load, P, Row, Screen } from "@/components/ui";
 import { useI18n } from "@/lib/i18n";
@@ -77,10 +77,72 @@ export default function MedicineScreen() {
                 ))}
               </Card>
             )}
+            <SourceFacts d={d} />
             <References refs={d.references} />
           </>
         )}
       </Load>
     </Screen>
+  );
+}
+
+/** Facts from outside sources that a reviewer accepted. India first; US items are labelled as US. */
+function SourceFacts({ d }: { d: DrugDetail }) {
+  const { t } = useI18n();
+  if (!d.regulatory.length && !d.more_info.length && !d.identifiers.length) return null;
+  const open = (url: string) => Linking.openURL(url);
+  return (
+    <>
+      {d.regulatory.length > 0 && (
+        <Card>
+          <H2>{t("med.regulatory")}</H2>
+          {d.regulatory.map((r, i) => (
+            <View key={i} style={{ gap: 4, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+              <Text style={{ fontSize: 12, fontWeight: "700", color: C.faint, textTransform: "uppercase" }}>
+                {r.jurisdiction === "IN" ? t("med.regIN") : t("med.regUS")} · {r.authority}
+              </Text>
+              <P small>{r.summary}</P>
+              <Row wrap>
+                <P small muted>{t("med.checkedOn")} {r.checked_on}</P>
+                {r.url && (
+                  <Pressable onPress={() => open(r.url!)} accessibilityRole="link">
+                    <Text style={{ color: C.brand700, fontSize: 13 }}>{r.url.replace(/^https:\/\/([^/]+).*$/, "$1")}</Text>
+                  </Pressable>
+                )}
+              </Row>
+            </View>
+          ))}
+        </Card>
+      )}
+      {d.more_info.length > 0 && (
+        <Card>
+          <H2>{t("med.moreInfo")}</H2>
+          <P small muted>{t("med.externalNote")}</P>
+          {d.more_info.map((m) => (
+            <Pressable key={m.url} onPress={() => open(m.url)} accessibilityRole="link" style={{ paddingVertical: 4 }}>
+              <Text style={{ color: C.brand700, fontSize: 15, fontWeight: "600" }}>{m.title}</Text>
+              <Text style={{ color: C.faint, fontSize: 12 }}>{m.publisher}</Text>
+            </Pressable>
+          ))}
+        </Card>
+      )}
+      {d.identifiers.length > 0 && (
+        <Card>
+          <H2>{t("med.identifiers")}</H2>
+          {d.identifiers.map((c) => (
+            <Row key={`${c.system}-${c.code}`}>
+              <Text style={{ color: C.faint, width: 110, fontSize: 13 }}>{CODE_SYSTEM_NAMES[c.system] ?? c.system}</Text>
+              <Text style={{ color: C.navy900, fontSize: 13, fontFamily: "monospace", flex: 1 }}>{c.code}</Text>
+            </Row>
+          ))}
+        </Card>
+      )}
+      {d.attributions.length > 0 && (
+        <View style={{ gap: 4 }}>
+          <Text style={{ fontWeight: "700", color: C.navy900, fontSize: 13 }}>{t("med.dataSources")}</Text>
+          {d.attributions.map((a) => <P key={a.source} small muted>{a.text}</P>)}
+        </View>
+      )}
+    </>
   );
 }

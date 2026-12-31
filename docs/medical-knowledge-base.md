@@ -40,7 +40,7 @@ Every condition record carries the fields the blueprint asks for:
 | Approved drugs | **CDSCO** approval lists | Public; no bulk API. Use to verify brands and approvals. |
 | Essential medicines | **NLEM 2022** | Public. Sets `nlem_listed`. |
 | Generic availability | Jan Aushadhi (PMBJP) product list | Public. |
-| Drug labels | DailyMed (US labels) and Indian package inserts | Use as references. |
+| Drug labels | DailyMed (US labels) and Indian package inserts | Use as references. Automated collection from free sources and its licence rules: [medication-data-sources.md](medication-data-sources.md). |
 | Interactions | A validated, licensed interaction database | **DrugBank is free only for non-commercial use**; a commercial product needs a paid licence. The 30 seed interactions are well-established pairs written from label information. They are not a complete database. |
 | Indian brand names | CDSCO approvals, pack labels, licensed brand databases | Do not scrape pharmacy sites. Every brand stays "unverified" until a reviewer records evidence. |
 | Interoperability | ABDM / NRCeS FHIR profiles | For the later health-records work. |

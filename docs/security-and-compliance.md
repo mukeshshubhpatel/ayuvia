@@ -49,6 +49,7 @@ The 6 seeded articles follow the cited WHO and Government of India sources, but 
 - Symptom-checker requests are not stored. If they are stored later (for example for quality review), treat them as health data: get consent, minimise the data, and set a retention limit.
 - The public knowledge endpoints need rate limiting before launch.
 - Content licensing rules are in [medical-knowledge-base.md](medical-knowledge-base.md).
+- Medication facts from outside sources are reviewer-gated and licence-filtered ([medication-data-sources.md](medication-data-sources.md)). FAERS adverse-event reports and US recalls are never public; ATC codes stay hidden until a WHO licence is held; SNOMED CT codes are not stored until the NRCeS licence is registered. The importer sends no user data to the sources, only medicine names and codes.
 
 ## Android app
 

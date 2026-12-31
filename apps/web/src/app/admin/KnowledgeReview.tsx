@@ -7,6 +7,7 @@ import { Alert, EmptyState, Spinner, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
 import { titleCase } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
+import { SourceEvidence } from "./SourceEvidence";
 
 interface Summary {
   conditions_by_status: Record<string, number>;
@@ -35,7 +36,7 @@ interface BrandItem {
   source: string | null;
 }
 
-type View = "queue" | "due" | "published" | "brands";
+type View = "queue" | "due" | "published" | "brands" | "sources";
 
 const fmt = (r: Record<string, number>) =>
   Object.entries(r).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(" · ") || "none";
@@ -72,7 +73,7 @@ export function KnowledgeReview() {
       )}
 
       <div className="flex flex-wrap gap-2">
-        {([["queue", "Drafts to review"], ["due", "Review due"], ["published", "Due within a year"], ["brands", "Brand verification"]] as const).map(([v, label]) => (
+        {([["queue", "Drafts to review"], ["due", "Review due"], ["published", "Due within a year"], ["brands", "Brand verification"], ["sources", "Source evidence"]] as const).map(([v, label]) => (
           <button key={v} onClick={() => setView(v)} aria-pressed={view === v}
             className={`rounded-full border px-4 py-1.5 text-sm font-medium ${view === v ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white"}`}>
             {label}
@@ -84,6 +85,7 @@ export function KnowledgeReview() {
       {view === "due" && <Records path="/admin/knowledge/review-due" query={{ within_days: 30 }} onChange={summary.reload} empty="Nothing is due for review in the next 30 days." />}
       {view === "published" && <Records path="/admin/knowledge/review-due" query={{ within_days: 365 }} onChange={summary.reload} empty="Nothing published." />}
       {view === "brands" && <Brands onChange={summary.reload} />}
+      {view === "sources" && <SourceEvidence />}
     </div>
   );
 }
